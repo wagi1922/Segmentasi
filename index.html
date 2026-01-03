@@ -1,0 +1,60 @@
+<!--Upload Image-->
+<input type="file" id="uploadInput" accept="image/*">
+
+<!--Teknik segmentasi-->
+<select id="techniqueSelect">
+    <option value="otsu">Thresholding Otsu</option>
+    <option value="binary">Binary</option>
+    <option value="iterative">Thresholding Iteratif</option>
+    <option value="multilevel">Thresholding Multilevel</option>
+    <option value="canny">Canny</option>
+</select>
+<!--Memanggil Fungsi Segmentasi-->
+<button onclick="prosesSegmentasi()">Proses Segmentasi</button>
+<!--Memanggil fungsi download Hasil segmentasi-->
+<button id="downloadBtn" style="display:none;" onclick="unduhGambar()">Unduh Hasil</button>
+
+<br><br>
+<!--Menampilkan Hail Segmentasi-->
+<div id="resultContainer">
+    <p>Hasil Segmentasi:</p>
+    <img id="result" style="max-width: 500px; border: 1px solid #ccc;">
+</div>
+
+<script>
+let currentBlobUrl = null;
+// fungsi segmentasi
+async function prosesSegmentasi() {
+    const input = document.getElementById('uploadInput');
+    const technique = document.getElementById('techniqueSelect').value;
+    
+    if (!input.files[0]) return alert("Pilih gambar dulu!");
+
+    const formData = new FormData();
+    formData.append('file', input.files[0]); // Mengirim file gambar ke kode py
+    formData.append('technique', technique); // mengirim teknik segmentasi ke kode py
+
+    const response = await fetch('http://127.0.0.1:8000/segmentasi', {
+        method: 'POST',
+        body: formData
+    });
+
+    if (response.ok) {
+        const blob = await response.blob();
+        if (currentBlobUrl) URL.revokeObjectURL(currentBlobUrl);
+        
+        currentBlobUrl = URL.createObjectURL(blob);
+        document.getElementById('result').src = currentBlobUrl;
+        document.getElementById('downloadBtn').style.display = 'inline-block';
+    }
+}
+
+// fungsi mendownload hasil segmentasi
+function unduhGambar() {
+    if (!currentBlobUrl) return;
+    const link = document.createElement('a');
+    link.href = currentBlobUrl;
+    link.download = `hasil_segmentasi_${new Date().getTime()}.jpg`;
+    link.click();
+}
+</script>
