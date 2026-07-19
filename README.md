@@ -1,43 +1,71 @@
-## **Installation Instructions**
-1. Clone or download zip file the repository:
+# Image Segmentation API
+
+A robust backend service built with **FastAPI** for digital image processing, providing efficient, real-time image segmentation capabilities.
+
+## 🛠️ Tech Stack
+
+- **Backend Framework:** [FastAPI](https://fastapi.tiangolo.com/)
+- **Image Processing:** [OpenCV](https://opencv.org/)
+- **Data Handling:** NumPy
+- **Server:** Uvicorn
+
+## 🚀 Segmentation Techniques
+
+This API supports the following segmentation algorithms:
+
+- **Otsu Thresholding:** Statistical-based automated thresholding.
+- **Iterative Thresholding:** Optimized threshold calculation through iterative approximation.
+- **Multilevel Thresholding:** Intensity-based range segmentation (150-200).
+- **Canny Edge Detection:** Precise edge detection utilizing the Canny algorithm.
+- **Binary Thresholding:** Basic binary image segmentation (threshold set to 100).
+
+## ⚙️ Installation
+
+1.  **Clone the Repository:**
+
     ```bash
-    git clone https://github.com/wagi1922/MidCare.git
+    git clone https://github.com/wagi1922/Segmentasi.git
+    cd Segmentasi
     ```
 
-2. Activate the Virtual Environment:
+2.  **Configure Virtual Environment:**
 
-   ```bash
-   .venv\Scripts\Activate.ps1
-   ```
+    ```bash
+    python -m venv .venv
+    .venv\Scripts\activate
+    ```
 
-3. Upgrade pip:
+    _Note: If you encounter an "Execution Policy" error on Windows, execute the following command in PowerShell (Run as Administrator):_
 
-   ```bash
-   python -m pip install --upgrade pip
-   ```
-   
-4. Install Packages:
-   
-   ```bash
-   pip install -r requirements.txt
-   ```
-   
+    ```powershell
+    Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+    ```
 
-5. Run the py code :
-   ```bash
-   fastapi dev main.py
-   ```
+3.  **Install Dependencies:**
+    ```bash
+    pip install -r requirements.txt
+    ```
 
-6. Run the html code:
-    klik kanan pada file dan pilih Open with live server
+## 🚀 Usage
 
-## Allert 
-Jika step ke 2 gagal coba jalan kan perintah ini di windows power shale dengan run as Administrator
-   ```bash
-   Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
-   ```
-   enter 
+1.  **Launch Backend:**
 
-   ketik Y dan enter 
+    ```bash
+    fastapi dev main.py
+    ```
 
-   lalu download extensioan PowerShell di visual studio code
+    The API will be hosted at `http://127.0.0.1:8000`. You can access the auto-generated API documentation (Swagger UI) at `http://127.0.0.1:8000/docs`.
+
+2.  **Launch Frontend:**
+    Open your frontend HTML file using the **Live Server** extension in Visual Studio Code.
+
+## 📡 API Endpoint
+
+- **POST** `/segmentasi`
+    - **Form Data:**
+        - `file`: (Image file)
+        - `technique`: (String: `otsu`, `iterative`, `multilevel`, `canny`, or `binary`)
+
+---
+
+_This project is engineered with a focus on backend image processing efficiency._
